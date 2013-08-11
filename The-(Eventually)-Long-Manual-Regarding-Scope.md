@@ -18,4 +18,5 @@ With that said, to skip the bull-crap I am providing an index before rambling ab
 ***
 
 [What and Why is Scope?](#)
+
 1. Scope Is
