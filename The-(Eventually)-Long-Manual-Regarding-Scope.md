@@ -17,6 +17,12 @@ With that said, to skip the bull-crap I am providing an index before rambling ab
 
 ***
 
-[What and Why is Scope?](#)
+[What and Why is Scope?](#What_and_Why_is_Scope?)
 
-1. Scope Is
+1. [Scope Is](#what_and_why_is_scope-scope_is)
+
+
+# What and Why is Scope
+
+## Scope Is
+A Programming language for building web applications.
