@@ -17,9 +17,9 @@ With that said, to skip the bull-crap I am providing an index before rambling ab
 
 ***
 
-[What and Why is Scope?](#What_and_Why_is_Scope?)
+[What and Why is Scope?](#What-and-Why-is-Scope)
 
-1. [Scope Is](#what_and_why_is_scope-scope_is)
+1. [Scope Is](#scope-is)
 
 
 # What and Why is Scope
