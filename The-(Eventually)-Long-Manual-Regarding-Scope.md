@@ -1,6 +1,6 @@
 ***
 
-This manual is regarding **Scope version 0.x.**
+This manual is regarding **Scope version 1.x.**
 
 If something in this manual is incorrect, that could mean one of these two:
 1. the version of the language you are using has a bug, or 
