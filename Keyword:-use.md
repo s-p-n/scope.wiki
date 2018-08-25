@@ -1,5 +1,5 @@
 ## The `use` Statement
-Syntax: `use <expression> [only ( <string> [, <string>]* ) ]?`
+Syntax: `use <expression:scope> [only ( <string> [, <string>]* ) ]?`
 
 When thinking DRY (Don't Repeat Yourself), it's often useful to extend the functionality of other [scopes](https://github.com/s-p-n/scope/wiki/Type:-scope). The purpose of `use` is to fulfill that need. Unlike `extend` from other languages, `use` offers the `only` option- which lets us explicitly define what parts of a scope we would like to use. 
 
