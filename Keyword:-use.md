@@ -1,7 +1,7 @@
 ## The `use` Keyword
 Syntax: `use <expression> [only ( <string> [, <string>]* ) ]?`
 
-When thinking DRY (Don't Repeat Yourself), it's often useful to extend the functionality of other [scopes](https://github.com/s-p-n/scope/wiki/Scopes). The purpose of `use` is to fulfill that need. Unlike `extend` from other languages, `use` offers the `only` option- which lets us explicitly define what parts of a scope we would like to use. 
+When thinking DRY (Don't Repeat Yourself), it's often useful to extend the functionality of other [scopes](https://github.com/s-p-n/scope/wiki/Type:-scope). The purpose of `use` is to fulfill that need. Unlike `extend` from other languages, `use` offers the `only` option- which lets us explicitly define what parts of a scope we would like to use. 
 
 When a `scope` is used with the use keyword, the public and protected [properties](https://github.com/s-p-n/scope/wiki/Properties-(Variables)) are injected into the context that used it.
 ```
