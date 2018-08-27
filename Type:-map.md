@@ -35,7 +35,7 @@ let bar = {
 print(foo()); // [public: [a: 1, b: 2, c: 3]]
 print(bar()); // [a: 1, b: 2, c: 3]
 ```
-It should be noted that because `public` and `protected` are keywords in Scope, you must use strings when when naming or referencing properties/members `public` or `protected`.
+It should be noted that because `public` and `protected` are keywords in Scope, you must use strings when naming or referencing properties/members `public` or `protected`.
 ### Referencing Members
 You can use dot notation (`<expr:map>.<id>`) or square bracket notation `<expr:map>[<expr>]` to reference members of maps.
 ```
