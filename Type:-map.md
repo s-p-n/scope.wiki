@@ -23,7 +23,19 @@ let someScope = {
 };
 print(someScope()); // [a: 1, b: 2, c: 3]
 ```
-
+The Scope Runtime uses maps _under the hood_ to store properties. Separate maps are created for `let`, `public`, `protected`, and `private` for each scope. With that brings up something special with the `use` statement. It's possible to use the `return` statement with a map containing members named `public` and `protected` for use with the `use` statement. However, a scope invoked normally would return the map directly.
+```
+let foo = {
+	let result = ["public": [a: 1, b: 2, c: 3]];
+	return result;
+};
+let bar = {
+	use foo;
+};
+print(foo()); // [public: [a: 1, b: 2, c: 3]]
+print(bar()); // [a: 1, b: 2, c: 3]
+```
+It should be noted that because `public` and `protected` are keywords in Scope, you must use strings when when naming or referencing properties/members `public` or `protected`.
 ### Referencing Members
 You can use dot notation (`<expr:map>.<id>`) or square bracket notation `<expr:map>[<expr>]` to reference members of maps.
 ```
@@ -48,10 +60,10 @@ let associativeMap = [
 ];
 associativeMap.d = 4; // [a: 1, b: 2, c: 3, d: 4]
 ```
-
 ### Adding values to Numeric Maps
 The `+` operator acts special with numeric maps. If the first value is a numeric map, the `+` operator will create a new numeric map with the second value appended to the end of the new map. The `+=` operator will assign the supplied value to the end of the numeric map.
 ```
 let arr = [1] + 2; // [1, 2]
 arr += 3; // [1, 2, 3]
 ```
+
