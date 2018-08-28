@@ -61,7 +61,7 @@ let associativeMap = [
 associativeMap.d = 4; // [a: 1, b: 2, c: 3, d: 4]
 ```
 ### Adding values to Numeric Maps
-The `+` operator acts special with numeric maps. If the first value is a numeric map, the `+` operator will create a new numeric map with the second value appended to the end of the new map. The `+=` operator will assign the supplied value to the end of the numeric map.
+The `+` operator acts special with numeric maps. If the first value is a numeric map, the `+` operator will create a new numeric map with the second value appended to the end of the new map. The `+=` operator will assign the supplied value to the end of the numeric map. `a += 1` is the same as `a = a + 1`.
 ```
 let arr = [1] + 2; // [1, 2]
 arr += 3; // [1, 2, 3]
