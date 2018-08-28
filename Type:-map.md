@@ -12,7 +12,7 @@ let associativeMap = [
 	c: 3
 ];
 ```
-Associative Maps are implicitly created when invoking a scope that doesn't execute a return statement. In that case, a map of the public properties is returned. 
+Associative Maps are implicitly created when invoking a [scope](https://github.com/s-p-n/scope/wiki/Type:-scope) that doesn't execute a return statement. In that case, a map of the public [properties](https://github.com/s-p-n/scope/wiki/Properties-(Variables)) is returned. 
 ```
 let someScope = {
     public a = 1;
@@ -23,7 +23,7 @@ let someScope = {
 };
 print(someScope()); // [a: 1, b: 2, c: 3]
 ```
-The Scope Runtime uses maps _under the hood_ to store properties. Separate maps are created for `let`, `public`, `protected`, and `private` for each scope. With that brings up something special with the `use` statement. It's possible to use the `return` statement with a map containing members named `public` and `protected` for use with the `use` statement. However, a scope invoked normally would return the map directly.
+The Scope Runtime uses maps _under the hood_ to store [properties](https://github.com/s-p-n/scope/wiki/Properties-(Variables)). Separate maps are created for `let`, `public`, `protected`, and `private` for each scope. With that brings up something special with the [use statement](https://github.com/s-p-n/scope/wiki/Keyword:-use). It's possible to use the `return` statement with a map containing members named `public` and `protected` for use with the `use` statement. However, a [scope](https://github.com/s-p-n/scope/wiki/Type:-scope) invoked normally would return the map directly.
 ```
 let foo = {
 	let result = ["public": [a: 1, b: 2, c: 3]];
@@ -35,7 +35,7 @@ let bar = {
 print(foo()); // [public: [a: 1, b: 2, c: 3]]
 print(bar()); // [a: 1, b: 2, c: 3]
 ```
-It should be noted that because `public` and `protected` are keywords in Scope, you must use strings when naming or referencing properties/members `public` or `protected`.
+It should be noted that because `public` and `protected` are keywords in Scope, you must use strings when naming or referencing properties `public` or `protected`.
 ### Referencing Members
 You can use dot notation (`<expr:map>.<id>`) or square bracket notation `<expr:map>[<expr>]` to reference members of maps.
 ```
@@ -65,5 +65,8 @@ The `+` operator acts special with numeric maps. If the first value is a numeric
 ```
 let arr = [1] + 2; // [1, 2]
 arr += 3; // [1, 2, 3]
+let newArr = arr + 4;
+print(arr); // [1, 2, 3]
+print(newArr); // [1, 2, 3, 4]
 ```
 
