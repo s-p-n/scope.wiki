@@ -71,4 +71,18 @@ let newArr = arr + 4;
 print(arr); // [1, 2, 3]
 print(newArr); // [1, 2, 3, 4]
 ```
+### Gotcha with the `+` Operator and Maps.
+Adding 2 maps will result in a multidimensional map.
+```
+print([1] + [2]); // [1, [2]]
+```
+To add one map onto the end of another, you could do it manually with `each`.
+```
+let arr1 = [1, 2, 3];
 
+let arr2 = [4, 5];
+
+each(arr2, (val: 0) {arr1 += val});
+
+print(arr1); // [1, 2, 3, 4, 5]
+```
