@@ -9,7 +9,7 @@ let foo = {
 foo(); // Hello, mister
 
 let bar = (name: "") {
-    print("Hello,", text);
+    print("Hello,", name);
 };
 bar("Joe"); // Hello, Joe
 ```
