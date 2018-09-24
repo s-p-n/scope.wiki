@@ -69,5 +69,5 @@ Attributes, as demonstrated above with strings, can accept scope expressions for
 
 HTML supports strings as attribute values- but sometimes special strings with syntax are needed. For example, the `style` HTML attribute accepts a string that must conform to CSS syntax rules. The `pattern` attribute accepts a string that must conform to a regular expression syntax. Several event attributes like onClick, or onLoad, etc accept a string that must conform to JavaScript syntax (for the most part).
 
-We'll explore these few but heavily used abstractions [in a short tutorial on creating a simple registration form in Scope.](https://github.com/s-p-n/scope/wiki/Tutorial:-Simple-Registration-Form) I won't go into any database storage or anything fancy like that in this tutorial. I only want to explain an important use-case for Scope, while explaining how these 3 attribute abstractions work.
+We'll explore these few but heavily used abstractions [in a short tutorial on creating a simple registration form in Scope](https://github.com/s-p-n/scope/wiki/Tutorial:-Simple-Registration-Form). I won't go into any database storage or anything fancy like that in this tutorial. I only want to explain an important use-case for Scope, while explaining how these attribute abstractions work.
 
