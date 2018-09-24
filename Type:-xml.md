@@ -127,8 +127,8 @@ let tellServer = (event: []) {
 This scope is executed on the client, so has some references to things only the client state has. First, notice we accept an argument named `event`. You might remember this if you've used vanilla HTML and JavaScript with DOM events. If not, that's fine, [there](https://developer.mozilla.org/en-US/docs/Web/Events) [are](https://developer.mozilla.org/en-US/docs/Web/Events/submit) **[references](https://developer.mozilla.org/en-US/docs/Web/API/Event)** [out there](https://www.google.com/search?q=DOM%20event).
 
 * `event.preventDefault()` will prevent the form from submitting as it normally would. We do this because we're sending the data as a web-socket emission instead of an HTTP request.
-* We then create a data property, that has a map of our user-data.
-* We get that user data using `event.target`. That references the tag that triggered the event- which is the `<form>` tag in this case.
+* We then create a `data` property that has a map of our user-data.
+* We get that user data using `event.target`, which references the tag that triggered the event- which is the `<form>` tag in this case.
 * The `<form>` tag's DOM representation does weird, but useful, things for us. One thing, is it converts anything with a `name` attribute into a property with that name. I know, weird. So when we say, `event.target.username`, we're actually referencing the `<input name="username"...>` tag. To get the `value` attribute, we use `.value`- which represents what the user entered into that input field.
 * `socket.emit("register", data)` will send the data to our server on the "register" channel. 
 
@@ -136,7 +136,229 @@ If the inputs don't match our criteria, the form is not submitted, meaning the o
 
 We can't prevent web-pages from being modified after we send them- nor is that something we want to do. Instead, we'll just assume nothing about what data we get on our "register" socket channel, and rigorously check if it matches our criteria.
 
-Some things to keep in mind:
-* `data` could be nothing at all, or an incorrect type(non-map; string, number, null, etc).
-* `data` could be a map type, but have different, extra, or missing parts. It might have `username`, but not password. Or it might have `username`, `password`, and more things.
-* `data` could be a map with `username` and `password`, but they may have incorrect type (non-string) values.
+Some things to keep in mind when dealing with user input in general:
+* User input could be nothing at all, or an incorrect type(non-map; string, number, null, etc).
+* User input could be a map type, but have different, extra, or missing parts. It might have `username`, but not password. Or it might have `username`, `password`, and more things.
+* User input could be a map with `username` and `password`, but they may have incorrectly typed (non-string) values.
+The `serve` package has built-in web-socket support, and offers a few features to help us. When you add a socket listener on the server, `data` will always be a map. The `serve` library attempts to convert the data into a map- expecting JSON. If it fails for any reason, then a map containing 2 properties (error, and input) is returned.
+
+On the event of an error, you get a map like this:
+```
+[
+	error: (string),
+	input: (string)
+]
+```
+If there is no error, you can be certain that the data is a map type- but that's where certainty ends. So, to start building our socket listener for our server, we use the `server.on` api method.
+```
+server.on("register", (client: [], data: []) {
+	if (data.has("error"), {
+		print(data.error);
+		client.emit("register", "Something went wrong..");
+	}, {
+		// code to handle data here
+	});
+});
+```
+`client` in this case is the serve web-socket client. It has an `emit` method, and a `broadcast` method. Both are wrappers of Socket.IO's respective client methods.
+
+`data`, as stated above, is a map- either an error or parsed JSON from the client.
+
+We check if data has the 'error' property, and if it does, then we print the error message and use `client.emit("register")` to tell the client "Something went wrong.."
+
+:1st_place_medal: There is a cool way we're going to deal with handling messages sent to the client.
+Before we get into that, let's validate our user data:
+```
+// ... assuming data doesn't have an error:
+let cond = data.has("username");
+cond = cond and userPattern.test(data.username);
+cond = cond and data.has("password");
+cond = cond and passPattern.test(data.password);
+```
+Okay, so we have to check that username exists, and that it matches our pattern from before, and the same with password. We combine booleans using `and` here. If anything is false, then `cond` remains false.
+
+Now, based on what `cond` is (true or false), we tell the user one of two things: The input is good, or the input is bad. If the input is bad, we can tell the user why. If it's good, let's just tell the user it's good. 
+
+Let's go a step further though, in style! Scope abstracts the `style` attribute. It accepts an Associative Map in the shape of CSS. One fun note, is that Scope properties are allowed to have dashes `-` without quotes. That small language feature makes writing CSS as associative maps quite self-explanatory:
+```
+[
+	color: "green",
+	font-weight: "bold"
+]
+```
+The conditional function `if` accepts 3 arguments. 
+* The first (condition) is a boolean value (true or false).
+* The second (truthyScope) is a scope to execute if the condition is true.
+* The third (falsyScope) is a scope to execute if the condition is false.
+The if() function will invoke and return the result from either the truthyScope or falsyScope.
+If no scope is given in either case, it returns an empty map (simulating an empty scope invocation).
+
+With that said, we can assign the if function to a property, and safely assume it has 1 of two values.
+```
+let text = if (cond, {
+	return 
+	<span style=[
+		color: "green",
+		font-weight: "bold"]>
+		"Registration passes criteria.";
+	</span>;
+}, {
+	return 
+	<span style=[
+		color: "red", 
+		font-weight: "bold"]>
+		"Registration doesn't pass criteria. Username and Password must be at least 3 characters long.";
+	</span>;
+});
+```
+Now, we have a property named `text` that has one of two possible `<span>` nodes representing the validity of the user's input. We can send that node directly to the client using `client.emit`.
+```
+client.emit("register", text);
+```
+
+So, altogether, our server's "register" listener looks like this:
+```
+server.on("register", (client: [], data: []) {
+	if (data.has("error"), {
+		print(data.error);
+		client.emit("register", "Something went wrong..");
+	}, {
+		let cond = data.has("username");
+		cond = cond and userPattern.test(data.username);
+		cond = cond and data.has("password");
+		cond = cond and passPattern.test(data.password);
+		let text = if (cond, {
+			return 
+			<span style=[
+				color: "green",
+				font-weight: "bold"]>
+				"Registration passes criteria.";
+			</span>;
+		}, {
+			return 
+			<span style=[
+				color: "red", 
+				font-weight: "bold"]>
+				"Registration doesn't pass criteria. Username and Password must be at least 3 characters long.";
+			</span>;
+		});
+		client.emit("register", text);
+	});
+});
+```
+
+Our example is almost finished. All we need now is something on the client to accept a "register" emission. That's where our server's response goes after the register form is submitted. 
+
+The `serve` package to the rescue again. On the client, `serve` provides some API methods like `socket`, `jQuery`, and more. So we have some possibilities there. We could simply put a script with a socket listener, and work with the data manually. But fortunately for us, we're sending an XML-type. `serve` has 2 special attributes, `bind-in` and `bind-out`.
+* `bind-in` is for user-input. It asks for 2 things- an event to listen for, and channel to send on. `<input bind-in="keyup:foo" />` will send the value of the input to the channel `foo` everytime a key on the user's keyboard is released.
+* `bind-out` is for server output. It asks for the name of a channel to listen on. Everytime the client receives data on that channel, it sets the inner-html to that value.
+
+We're interested in `bind-out` in this example. We'll use it with a div. Here's the entire document we're going to send to our clients:
+```
+let page = 
+<html>
+<head>
+	<title>"register";</title>;
+</head>;
+<body>
+	<div bind-out="register" />;
+	makeUserForm;
+</body>;
+</html>;
+```
+Now we have a `page` property we can send to the client.. but how? `serve` has a wrapper for the express API's `get` method.
+* `server.get()` accepts 2 arguments.
+* The first argument is a string representing the request to listen for.
+* The second argument is a scope that gets invoked with a `client` argument when the request is received.
+
+The `client` argument is a map with `request` and `response` from express. `response` is given a special `render` method- different from express' default render method. In express `render` is made specifically for templating engines. In scope, we just use the XML type as our templating engine, and it's already set up and ready to use in `serve` with the _ugly magic_ explained herein this tutorial.
+
+Here's how to listen on "/" and send it our `page` property:
+```
+server.get("/", (client: []) {
+	client.response.render(page);
+});
+```
+
+By default, `serve` doesn't listen on any ports. `serve` also doesn't implicitly send all the JavaScript needed for our site to work by default. If we want the events, web-sockets, jQuery, and other features to work on the client, we have to set a flag named `clientScope` to true. So, this is how to set up the server listener:
+```
+server.listen([port: 8000, clientScope: true]);
+```
+
+The full example of our server example looks like this:
+```
+let server = import "serve"();
+
+let tellServer = (event: []) {
+	event.preventDefault();
+	let data = [
+		username: event.target.username.value,
+		password: event.target.password.value
+	];
+	socket.emit("register", data);
+	return false;
+};
+let userPattern = /^[a-zA-Z0-9-_]{3,32}$/;
+let passPattern = /^(?=.*[a-zA-Z]+)(?=.*[0-9]+)(?=.*[^a-zA-Z0-9]).{3,32}$/;
+let makeUserForm = 
+<form onSubmit=tellServer>
+	<label for="username">
+		"Usernames may have 3-32 letters, numbers, hyphens (-) and underscores (_).";
+	</label>;
+	<br />;
+	<input id="username" name="username" placeholder="Username" pattern=userPattern minlength=3 maxLength=32 required=true />;
+	<br />;
+	<label for="password">
+		"Passwords may have 3-32 characters- but must contain at least 1 letter, 1 number, and 1 special character.";
+	</label>;
+	<br />;
+	<input id="password" type="password" name="password" placeholder="Password" pattern=passPattern minlength=3 maxLength=32 required=true />;
+	<br />;
+	<input id="email" type="email" name="email" placeholder="Email" />;
+	<button type="submit">"Register";</button>;
+</form>;
+
+let page = <html>
+<head>
+	<title>"register";</title>;
+</head>;
+<body>
+	<div bind-out="register" />;
+	makeUserForm;
+</body>;
+</html>;
+
+server.on("register", (client: [], data: []) {
+	if (data.has("error"), {
+		print(data.error);
+		client.emit("register", "Something went wrong..");
+	}, {
+		let cond = data.has("username");
+		cond = cond and userPattern.test(data.username);
+		cond = cond and data.has("password");
+		cond = cond and passPattern.test(data.password);
+		let text = if (cond, {
+			return 
+			<span style=[
+				color: "green",
+				font-weight: "bold"]>
+				"Registration passes criteria.";
+			</span>;
+		}, {
+			return 
+			<span style=[
+				color: "red", 
+				font-weight: "bold"]>
+				"Registration doesn't pass criteria. Username and Password must be at least 3 characters long.";
+			</span>;
+		});
+		client.emit("register", text);
+	});
+});
+
+server.get("/", (client: []) {
+	client.response.render(page);
+});
+
+server.listen([port: 8000, clientScope: true]);
+```
