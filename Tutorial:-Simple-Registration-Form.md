@@ -1,4 +1,5 @@
-# Learning Coverage: Abstract Attributes in Scope
+# Learning Coverage: Abstract Attributes in Scope and Using the `serve` package
+## Expected Audience: Scope Beginners
 
 We'll explore these few but heavily used abstractions in a short tutorial on creating a simple registration form in Scope. I won't go into any database storage or anything fancy like that in this tutorial. I only want to explain an important use-case for Scope, while explaining how these attribute abstractions work.
 
