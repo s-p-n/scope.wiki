@@ -99,7 +99,7 @@ let makeUserForm =
 	<br />;
 	<input id="password" type="password" name="password" placeholder="Password" pattern=passPattern minlength=3 maxLength=32 required=true />;
 	<br />;
-	<input type="submit">"Register";</button>;
+	<button type="submit">"Register";</button>;
 </form>;
 ```
 Above is a simple registration form. The username and password input elements are littered with attributes describing what we want to accept as valid. This is purely for usability, not security. The purpose is to validate the inputs and tell the user if the input is valid **before** they click the button. All that can be done in vanilla HTML. **What Scope adds here, is the ability to store the same pattern on the server.**
@@ -124,4 +124,19 @@ let tellServer = (event: []) {
 	return false;
 };
 ```
-This scope is executed on the client, so has some references to things only the client state has. First, notice we accept an argument named `event`. You might remember this if you've used vanilla HTML and JavaScript with DOM events. If not, that's fine, [there](https://developer.mozilla.org/en-US/docs/Web/Events) [are](https://developer.mozilla.org/en-US/docs/Web/Events/submit) [references](https://developer.mozilla.org/en-US/docs/Web/API/Event) [out there](https://www.google.com/search?q=DOM%20event).
+This scope is executed on the client, so has some references to things only the client state has. First, notice we accept an argument named `event`. You might remember this if you've used vanilla HTML and JavaScript with DOM events. If not, that's fine, [there](https://developer.mozilla.org/en-US/docs/Web/Events) [are](https://developer.mozilla.org/en-US/docs/Web/Events/submit) **[references](https://developer.mozilla.org/en-US/docs/Web/API/Event)** [out there](https://www.google.com/search?q=DOM%20event).
+
+* `event.preventDefault()` will prevent the form from submitting as it normally would. We do this because we're sending the data as a web-socket emission instead of an HTTP request.
+* We then create a data property, that has a map of our user-data.
+* We get that user data using `event.target`. That references the tag that triggered the event- which is the `<form>` tag in this case.
+* The `<form>` tag's DOM representation does weird, but useful, things for us. One thing, is it converts anything with a `name` attribute into a property with that name. I know, weird. So when we say, `event.target.username`, we're actually referencing the `<input name="username"...>` tag. To get the `value` attribute, we use `.value`- which represents what the user entered into that input field.
+* `socket.emit("register", data)` will send the data to our server on the "register" channel. 
+
+If the inputs don't match our criteria, the form is not submitted, meaning the onsubmit event is never fired. In other words, tellServer is not invoked unless/until the inputs are valid and the submit button is clicked.. Unless the web-page is modified by the user.
+
+We can't prevent web-pages from being modified after we send them- nor is that something we want to do. Instead, we'll just assume nothing about what data we get on our "register" socket channel, and rigorously check if it matches our criteria.
+
+Some things to keep in mind:
+* `data` could be nothing at all, or a string, or a number or anything else we don't want.
+* `data` could be a map type, but have different, extra, or missing parts. It might have `username`, but not password. Or it might have `username`, `password`, and more things.
+* `data` could be a map with `username` and `password`, but they may have incorrect type (non-string) values.
