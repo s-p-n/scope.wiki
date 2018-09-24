@@ -93,14 +93,32 @@ let makeUserForm =
 		"Usernames may have 3-32 letters, numbers, hyphens (-) and underscores (_).";
 	</label>;
 	<br />;
-	<input id="username" name="username" placeholder="Username" pattern=userPattern minlength=3 maxLength=32 required=true />;
+	<input 
+		id="username" 
+		name="username" 
+		placeholder="Username" 
+		pattern=userPattern 
+		minlength=3 
+		maxLength=32 
+		required=true 
+	/>;
 	<br />;
 	<label for="password">
 		"Passwords may have 3-32 characters- but must contain at least 1 letter, 1 number, and 1 special character.";
 	</label>;
 	<br />;
-	<input id="password" type="password" name="password" placeholder="Password" pattern=passPattern minlength=3 maxLength=32 required=true />;
+	<input 
+		id="password" 
+		type="password" 
+		name="password" 
+		placeholder="Password" 
+		pattern=passPattern 
+		minlength=3 
+		maxLength=32 
+		required=true 
+	/>;
 	<br />;
+	<input id="email" type="email" name="email" placeholder="Email" />;
 	<button type="submit">"Register";</button>;
 </form>;
 ```
