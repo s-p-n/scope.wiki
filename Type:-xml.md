@@ -137,6 +137,6 @@ If the inputs don't match our criteria, the form is not submitted, meaning the o
 We can't prevent web-pages from being modified after we send them- nor is that something we want to do. Instead, we'll just assume nothing about what data we get on our "register" socket channel, and rigorously check if it matches our criteria.
 
 Some things to keep in mind:
-* `data` could be nothing at all, or a string, or a number or anything else we don't want.
+* `data` could be nothing at all, or an incorrect type(non-map; string, number, null, etc).
 * `data` could be a map type, but have different, extra, or missing parts. It might have `username`, but not password. Or it might have `username`, `password`, and more things.
 * `data` could be a map with `username` and `password`, but they may have incorrect type (non-string) values.
