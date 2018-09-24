@@ -271,7 +271,7 @@ server.on("register", (client: [], data: []) {
 
 Our example is almost finished. All we need now is something on the client to accept a "register" emission. That's where our server's response goes after the register form is submitted. 
 
-#### `bind-(in|out) Attribute Addition
+#### `bind-(in|out)` Attribute Addition
 
 The `serve` package to the rescue again. On the client, `serve` provides some API methods like `socket`, `jQuery`, and more. So we have some possibilities there. We could simply put a script with a socket listener, and work with the data manually. But fortunately for us, we're sending an XML-type. `serve` has 2 special attributes, `bind-in` and `bind-out`.
 * `bind-in` is for user-input. It asks for 2 things- an event to listen for, and channel to send on. `<input bind-in="keyup:foo" />` will send the value of the input to the channel `foo` everytime a key on the user's keyboard is released.
