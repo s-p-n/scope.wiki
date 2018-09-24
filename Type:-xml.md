@@ -69,7 +69,7 @@ Attributes, as demonstrated above with strings, can accept scope expressions for
 
 HTML supports strings as attribute values- but sometimes special strings with syntax are needed. For example, the `style` HTML attribute accepts a string that must conform to CSS syntax rules. The `pattern` attribute accepts a string that must conform to a regular expression syntax. Several event attributes like onClick, or onLoad, etc accept a string that must conform to JavaScript syntax (for the most part).
 
-We'll explore these few- well 3- but heavily used abstractions in a short tutorial on creating a simple registration form in Scope. I won't go into any database storage or anything fancy like that in this tutorial. I only want to explain an important use-case for Scope, while explaining how these 3 attribute abstractions work.
+We'll explore these few but heavily used abstractions in a short tutorial on creating a simple registration form in Scope. I won't go into any database storage or anything fancy like that in this tutorial. I only want to explain an important use-case for Scope, while explaining how these 3 attribute abstractions work.
 
 #### `pattern` Attribute Abstraction
 Only `<input>` tags accept a pattern attribute, but the use-case is large enough to abstract it. It's also really easy to implement. The point of abstracting this feature is largely due to the fact that we want to use the same pattern on the server and the client. 
@@ -270,6 +270,8 @@ server.on("register", (client: [], data: []) {
 ```
 
 Our example is almost finished. All we need now is something on the client to accept a "register" emission. That's where our server's response goes after the register form is submitted. 
+
+#### `bind-(in|out) Attribute Addition
 
 The `serve` package to the rescue again. On the client, `serve` provides some API methods like `socket`, `jQuery`, and more. So we have some possibilities there. We could simply put a script with a socket listener, and work with the data manually. But fortunately for us, we're sending an XML-type. `serve` has 2 special attributes, `bind-in` and `bind-out`.
 * `bind-in` is for user-input. It asks for 2 things- an event to listen for, and channel to send on. `<input bind-in="keyup:foo" />` will send the value of the input to the channel `foo` everytime a key on the user's keyboard is released.
