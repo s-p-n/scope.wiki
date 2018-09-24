@@ -49,7 +49,7 @@ let linkList = each(links, (address: "", name: "") {
 	return 
 	<li>
 		<a href=address>name;</a>;
-	</li>
+	</li>;
 });
 ```
 Now `linkList` is a numeric map of `<li>`s with `<a>`s and stuff from the `links` map. That's a bit more useful. Odds are you probably want to put that `linkList` in a `<ul>` tag. You could do that later, or you can use `each` right inside of xml-control-code..
@@ -68,6 +68,8 @@ That's cool and all, and there's no need for special disambiguation operators (l
 Attributes, as demonstrated above with strings, can accept scope expressions for their values. In most cases, you would use strings or sometimes booleans for attribute values. In some situations, however, there are use cases where passing other types is advantageous. 
 
 HTML supports strings as attribute values- but sometimes special strings with syntax are needed. For example, the `style` HTML attribute accepts a string that must conform to CSS syntax rules. The `pattern` attribute accepts a string that must conform to a regular expression syntax. Several event attributes like onClick, or onLoad, etc accept a string that must conform to JavaScript syntax (for the most part).
+
+We'll explore these few- well 3- but heavily used abstractions in a short tutorial on creating a simple registration form in Scope. I won't go into any database storage or anything fancy like that in this tutorial. I only want to explain an important use-case for Scope, while explaining how these 3 attribute abstractions work.
 
 #### `pattern` Attribute Abstraction
 Only `<input>` tags accept a pattern attribute, but the use-case is large enough to abstract it. It's also really easy to implement. The point of abstracting this feature is largely due to the fact that we want to use the same pattern on the server and the client. 
@@ -179,6 +181,8 @@ Okay, so we have to check that username exists, and that it matches our pattern 
 
 Now, based on what `cond` is (true or false), we tell the user one of two things: The input is good, or the input is bad. If the input is bad, we can tell the user why. If it's good, let's just tell the user it's good. 
 
+
+#### `style` Attribute Abstraction
 Let's go a step further though, in style! Scope abstracts the `style` attribute. It accepts an Associative Map in the shape of CSS. One fun note, is that Scope properties are allowed to have dashes `-` without quotes. That small language feature makes writing CSS as associative maps quite self-explanatory:
 ```
 [
