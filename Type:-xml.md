@@ -25,3 +25,41 @@ When a Map is placed as xml-control-code, the values are destructed from the map
 let list = ["foo", "bar", "baz"];
 print(<span>list;</span>); // <span>foo bar baz</span>
 ```
+Like all types, the XML-type is first-class. That means you can use it anywhere- as a map entry, as an argument, etc. You could have a map of tags if you wanted.
+```
+let list = [<a href="foo.html">"Foo";</a>, <a href="bar.html">"Bar";</a>, <a href="baz.html">"Baz";</a>];
+```
+Then, if you place that list in a tag it will become 3 `HTMLAnchorElement` childNodes. That's a lot of typing, though. What you'd more-likely have is a map of links and maybe names for those links.
+```
+let links = [
+	"Foo": "foo.html",
+	"Bar": "bar.html",
+	"Baz": "baz.html"
+];
+```
+It's fairly trivial to convert this map of links into something for the UI using `each`.
+```
+let links = [
+	"Foo": "foo.html",
+	"Bar": "bar.html",
+	"Baz": "baz.html"
+];
+
+let linkList = each(links, (address: "", name: "") {
+	return 
+	<li>
+		<a href=address>name;</a>;
+	</li>
+});
+```
+Now `linkList` is a numeric map of `<li>`s with `<a>`s and stuff from the `links` map. That's a bit more useful. Odds are you probably want to put that `linkList` in a `<ul>` tag. You could do that later, or you can use `each` right inside of xml-control-code..
+```
+// ...
+let linkList = 
+<ul>
+	each(links, (address: "", name: "") {
+		// ...
+	});
+</ul>;
+```
+
