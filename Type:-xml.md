@@ -118,7 +118,6 @@ let makeUserForm =
 		required=true 
 	/>;
 	<br />;
-	<input id="email" type="email" name="email" placeholder="Email" />;
 	<button type="submit">"Register";</button>;
 </form>;
 ```
@@ -355,7 +354,6 @@ let makeUserForm =
 		required=true 
 	/>;
 	<br />;
-	<input id="email" type="email" name="email" placeholder="Email" />;
 	<button type="submit">"Register";</button>;
 </form>;
 
