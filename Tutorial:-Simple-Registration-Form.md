@@ -1,5 +1,7 @@
 # Learning Coverage: Abstract Attributes in Scope
 
+We'll explore these few but heavily used abstractions in a short tutorial on creating a simple registration form in Scope. I won't go into any database storage or anything fancy like that in this tutorial. I only want to explain an important use-case for Scope, while explaining how these attribute abstractions work.
+
 #### `pattern` Attribute Abstraction
 Only `<input>` tags accept a pattern attribute, but the use-case is large enough to abstract it. It's also really easy to implement. The point of abstracting this feature is largely due to the fact that we want to use the same pattern on the server and the client. 
 
