@@ -62,4 +62,66 @@ let linkList =
 	});
 </ul>;
 ```
+That's cool and all, and there's no need for special disambiguation operators (like wrapping dynamic values in `{{dynamic value here}}`). Let's be honest here, though the dreadful semicolons pretty much negate that fact. So far we've discussed things that every other decent templating engine can already do.
 
+### XML Attributes
+Attributes, as demonstrated above with strings, can accept scope expressions for their values. In most cases, you would use strings or sometimes booleans for attribute values. In some situations, however, there are use cases where passing other types is advantageous. 
+
+HTML supports strings as attribute values- but sometimes special strings with syntax are needed. For example, the `style` HTML attribute accepts a string that must conform to CSS syntax rules. The `pattern` attribute accepts a string that must conform to a regular expression syntax. Several event attributes like onClick, or onLoad, etc accept a string that must conform to JavaScript syntax (for the most part).
+
+#### `pattern` Attribute Abstraction
+Only `<input>` tags accept a pattern attribute, but the use-case is large enough to abstract it. It's also really easy to implement. The point of abstracting this feature is largely due to the fact that we want to use the same pattern on the server and the client. 
+
+Here's a common use-case: We want to accept a username and password. We have some criteria we'd like the user to follow. Further, when the form is submitted we want to send that data to the server and double-check the data because web-browsers are mutable, and for several other reasons we can't trust user-input.
+```
+let tellServer = (event: []) {
+	event.preventDefault();
+	let data = [
+		username: event.target.username.value,
+		password: event.target.password.value
+	];
+	socket.emit("register", data);
+	return false;
+};
+let userPattern = /^[a-zA-Z0-9-_]{3,32}$/;
+let passPattern = /^(?=.*[a-zA-Z]+)(?=.*[0-9]+)(?=.*[^a-zA-Z0-9]).{3,32}$/;
+let makeUserForm = 
+<form onSubmit=tellServer>
+	<label for="username">
+		"Usernames may have 3-32 letters, numbers, hyphens (-) and underscores (_).";
+	</label>;
+	<br />;
+	<input id="username" name="username" placeholder="Username" pattern=userPattern minlength=3 maxLength=32 required=true />;
+	<br />;
+	<label for="password">
+		"Passwords may have 3-32 characters- but must contain at least 1 letter, 1 number, and 1 special character.";
+	</label>;
+	<br />;
+	<input id="password" type="password" name="password" placeholder="Password" pattern=passPattern minlength=3 maxLength=32 required=true />;
+	<br />;
+	<input type="submit">"Register";</button>;
+</form>;
+```
+Above is a simple registration form. The username and password input elements are littered with attributes describing what we want to accept as valid. This is purely for usability, not security. The purpose is to validate the inputs and tell the user if the input is valid **before** they click the button. All that can be done in vanilla HTML. **What Scope adds here, is the ability to store the same pattern on the server.**
+
+Now, if we want to make a change to our criteria, we change one single value and the server and client both stay in sync. Going further, if we use a username or password field anywhere on our site, we can use the same pattern there, too. 
+
+You may notice that we used our first event example, `onsubmit=tellServer`. 
+#### `on[event]` Attribute Abstraction
+When the XML attribute parsing engine notices a scope-type value, it just puts a reference to it like you'd expect. Now, here's where it gets technical: When the XML is converted into a string- like when it gets sent to the client- _ugly magic_ happens. Any attributes with references to scopes get converted into JavaScript source code. **All parent data and lexical scoping above that reference get thrown out, and the linkage is lost.** 
+
+> I can't stress this enough: It is not possible to refer to anything outside of that reference. If it were possible, the security implications would be disastrous! Therefore, there are two states you need to think about in Scope: The server state, and the client state. **Those states are not implicitly shared**, but **you can explicitly share state** that you want to share.
+
+Let's go through our client-scoped event listener now.
+```
+let tellServer = (event: []) {
+	event.preventDefault();
+	let data = [
+		username: event.target.username.value,
+		password: event.target.password.value
+	];
+	socket.emit("register", data);
+	return false;
+};
+```
+This scope is executed on the client, so has some references to things only the client state has. First, notice we accept an argument named `event`. You might remember this if you've used vanilla HTML and JavaScript with DOM events. If not, that's fine, [there](https://developer.mozilla.org/en-US/docs/Web/Events) [are](https://developer.mozilla.org/en-US/docs/Web/Events/submit) [references](https://developer.mozilla.org/en-US/docs/Web/API/Event) [out there](https://www.google.com/search?q=DOM%20event).
