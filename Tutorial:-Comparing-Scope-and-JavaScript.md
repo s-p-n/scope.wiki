@@ -60,7 +60,7 @@ Dear Santa,
 
 ```
 
-Trying to run `node script.sc` now will give a syntax error. To modify the above code so that it works in JavaScript, we could add slashes to hide the new line, and '\n'.
+Trying to run the code as JavaScript will give a syntax error. To modify the above code so that it works in JavaScript, we could add slashes to hide the new line, and '\n'.
 
 The code below won't work the same in Scope. 
 ```
