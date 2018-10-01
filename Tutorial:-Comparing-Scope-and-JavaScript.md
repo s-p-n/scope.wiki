@@ -3,6 +3,97 @@
 
 Scope and JavaScript have a lot in common. The syntax is so similar in some cases, it may be hard to tell the difference between the two languages at first glance. Most native APIs from JavaScript work in Scope out of the box. JavaScript is far more complex than Scope. In this tutorial we'll go over some differences and similarities between JavaScript and Scope.
 
+# Numbers, Strings, Booleans, and Regular Expressions
+In Scope you can use `print` instead of `console.log`, but you don't have to. The below code works in Scope and JavaScript.
+```
+// JavaScript or Scope Code in script.sc:
+let foo = 1;
+console.log(foo.toFixed(2)); // 1.00
+
+/* 23.5 */
+console.log(1 + 7 * 7 / 2 - 2); 
+
+let bar = "I'm Bar.";
+console.log(bar.substr(4)); // Bar.
+
+let baz = true;
+console.log(baz.valueOf()); // true
+
+let qux = /^[\w\s]+$/m;
+console.log(qux.test(bar), qux.test("im bar")); // false true
+
+let far = bar + "\n" + "im mr bar";
+console.log(far.match(qux)[0]); //  'im mr bar'
+```
+Executing `node script.sc` will execute the code as JavaScript and spit out:
+```
+1.00
+23.5
+Bar.
+true
+false true
+im mr bar
+```
+Executing `scope script.sc` will compile the Scope code and spit out `script.js`. Executing `./script.js` or `node script.js` will spit out the same as above.
+
+There are a few features that work in Scope but not JavaScript. Strings in Scope support multiple lines.
+```
+// script.sc
+let foo = "
+Dear Santa,
+    This year for Christmas I would like a Corvette.
+                                    Thanks,
+                                    - A Scoper
+";
+print(foo);
+```
+Results in:
+```
+$ scope script.sc
+Compiled to './script.js'
+$ ./script.js
+
+Dear Santa,
+    This year for Christmas I would like a Corvette.
+                                    Thanks,
+                                    - A Scoper
+
+```
+
+Trying to run `node script.sc` now will give a syntax error. To modify the above code so that it works in JavaScript, we could add slashes to hide the new line, and '\n'.
+
+The code below won't work the same in Scope. 
+```
+let foo = "\n\
+Dear Santa,\n\
+    This year for Christmas I would like a Corvette.\n\
+                                    Thanks,\n\
+                                    - A Scoper\n\
+";
+console.log(foo);
+```
+JavaScript now supports [template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) that support multiple lines and inline expressions.
+> Template literals are string literals allowing embedded expressions. You can use multi-line strings and string interpolation features with them. They were called "template strings" in prior editions of the ES2015 specification. - MDN Web Docs
+
+Scope supports template literals, too.
+```
+// Scope or JavaScript Code:
+let item = "Corvette";
+let to = "Santa";
+let from = "A Scoper";
+let letter = `
+Dear ${to},
+    This year for Christmas I would like a ${item}.
+                                    Thanks,
+                                    - ${from}
+`;
+console.log(foo);
+```
+## Declarations: `var`, `let`, etc.
+Scope does not support block-scope, and does not support `var`. Read below for Scoping and Context comparisons.
+
+In Scope, `let` is pretty much the same as `let` in JavaScript. 
+
 ## JavaScript: Scoping and Context
 JavaScript Scoping works lexically. When a function is created, a child Scope is created. Each child scope has access to every member of every parent scope up to and including the global scope. There is no way to access members of child scopes.
 ```
