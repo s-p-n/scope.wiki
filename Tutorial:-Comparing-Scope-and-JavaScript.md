@@ -89,6 +89,16 @@ Dear ${to},
 `;
 console.log(foo);
 ```
+The result of the above is:
+```
+
+Dear Santa,
+    This year for Christmas I would like a Corvette.
+                                    Thanks,
+                                    - A Scoper
+
+
+```
 ## Declarations: `var`, `let`, etc.
 Scope does not support block-scope, and does not support `var`. Read below for Scoping and Context comparisons.
 
