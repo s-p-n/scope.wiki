@@ -75,7 +75,7 @@ console.log(foo);
 JavaScript now supports [template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) that support multiple lines and inline expressions.
 > Template literals are string literals allowing embedded expressions. You can use multi-line strings and string interpolation features with them. They were called "template strings" in prior editions of the ES2015 specification. - MDN Web Docs
 
-Scope supports template literals, too.
+Scope supports string interpolation, too. 
 ```
 // Scope or JavaScript Code:
 let item = "Corvette";
@@ -98,6 +98,10 @@ Dear Santa,
                                     - A Scoper
 
 ```
+Scope's interpolated strings look identical to JavaScript. Multi-line is fine, nesting multi-line expressions is allowed, and putting interpolated strings inside of those expressions and nesting very deeply will work. One feature JavaScript's Template Literal has that Scope's Interpolated String doesn't, is tag support.
+
+At this time, Scope does not support ["tagged templates."](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Tagged_templates) That's why we don't call them _template literals._ If a need arises in the future, they may be implemented.
+
 ## Declarations: `var`, `let`, etc.
 Scope does not support block-scope, and does not support `var`. Read below for Scoping and Context comparisons.
 
