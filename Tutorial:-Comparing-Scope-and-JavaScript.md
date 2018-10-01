@@ -87,7 +87,7 @@ Dear ${to},
                                     Thanks,
                                     - ${from}
 `;
-console.log(foo);
+console.log(letter);
 ```
 The result of the above is:
 ```
@@ -96,7 +96,6 @@ Dear Santa,
     This year for Christmas I would like a Corvette.
                                     Thanks,
                                     - A Scoper
-
 
 ```
 ## Declarations: `var`, `let`, etc.
